@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 23rd Birthday, Meghana! ✨</title>
+  <!-- Google Fonts for Luxury Editorial & Playful Script Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Separate Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- Background Music Player -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="music/birthday-song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Control Pill (Visible after opening surprise) -->
+  <button id="music-toggle" class="music-pill hidden" aria-label="Toggle Background Music" title="Play / Pause Music">
+    <span class="music-bars" id="music-bars">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span class="music-label" id="music-label">Playing Music</span>
+  </button>
+
+  <!-- Quick Smooth Navigation Dots -->
+  <nav class="side-nav" aria-label="Section Navigation">
+    <a href="#hero" class="nav-dot active" data-title="Welcome"></a>
+    <a href="#journey" class="nav-dot" data-title="23 Years Clock"></a>
+    <a href="#floating-memories" class="nav-dot" data-title="Floating Memories"></a>
+    <a href="#family-wishes" class="nav-dot" data-title="Family Wishes"></a>
+    <a href="#video-tribute" class="nav-dot" data-title="Special Video"></a>
+  </nav>
+
+  <!-- =========================================================
+       INITIAL TAP / OPEN SURPRISE OVERLAY
+       ========================================================= -->
+  <div id="surprise-overlay" class="surprise-overlay">
+    <div class="overlay-sparkles"></div>
+    <div class="overlay-card">
+      <div class="gift-badge">✨ 12 December 2026 ✨</div>
+      <h2 class="overlay-script">A Special Birthday Surprise</h2>
+      <h1 class="overlay-title">For Dearest Meghuuu</h1>
+      <p class="overlay-subtitle">
+        Made with endless love by Madhuuu<br />
+        Turn up your volume and tap below to unlock your surprise!
+      </p>
+      <button id="open-surprise-btn" class="open-btn">
+        <span class="btn-icon">🎁</span>
+        <span>Tap to Open Your Birthday Surprise</span>
+        <span class="btn-shimmer"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- =========================================================
+       MAIN SCROLLABLE EXPERIENCE
+       ========================================================= -->
+  <main id="main-content" class="main-wrapper">
+
+    <!-- SECTION 1: HERO (Warm Silk & Royal Marigold Theme) -->
+    <section id="hero" class="section theme-silk-gold">
+      <div class="bg-pattern-mandala"></div>
+      <div class="floating-petals-container" id="hero-petals"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-text reveal-up">
+          <span class="pill-tag">Celebrating 23 Magical Years • Born Dec 12, 2003</span>
+          <h1 class="hero-heading">
+            Happy Birthday,<br />
+            <span class="script-accent">Meghana!</span>
+          </h1>
+          <p class="hero-lead">
+            To the heart of our family   a wonderful daughter, a caring sister, a loving wife, and the sweetest mother to Vedant. Today, December 12, 2026, the whole world shines a little brighter because of you.
+          </p>
+          <div class="hero-actions">
+            <a href="#journey" class="primary-scroll-btn">Explore Your 23-Year Journey ↓</a>
+            <a href="#family-wishes" class="secondary-scroll-btn">Read Family Wishes 💌</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase reveal-scale">
+          <div class="hero-frame-main">
+            <img src="assets/media/20260101_185418.jpg" alt="Meghana smiling warmly" />
+            <div class="frame-caption">Our Shining Star ✨</div>
+          </div>
+          <div class="hero-frame-float float-top-left">
+            <img src="assets/media/IMG-20261110-WA0018.jpg" alt="Meghana and Vedant" />
+          </div>
+          <div class="hero-frame-float float-bottom-right">
+            <img src="assets/media/20260101_185418_1.jpg" alt="Meghana and family" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE LIFE CLOCK & COUNTDOWN (Deep Royal Emerald & Gold Theme) -->
+    <section id="journey" class="section theme-emerald-royal">
+      <div class="bg-stars-layer"></div>
+      <div class="container">
+        <div class="section-header text-center reveal-up">
+          <span class="pill-tag gold-pill">Since December 12, 2003</span>
+          <h2 class="section-title light-text">Every Precious Moment of Your Life</h2>
+          <p class="section-desc light-muted">
+            Counting every year, month, day, hour, minute, and heartbeat since the day you blessed our lives.
+          </p>
+        </div>
+
+        <!-- Live Age Counter Cards -->
+        <div class="counter-grid reveal-up" id="life-counter">
+          <div class="counter-card">
+            <span class="counter-num" id="age-years">23</span>
+            <span class="counter-label">Years</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="age-months">0</span>
+            <span class="counter-label">Months</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="age-days">0</span>
+            <span class="counter-label">Days</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="age-hours">00</span>
+            <span class="counter-label">Hours</span>
+          </div>
+          <div class="counter-card">
+            <span class="counter-num" id="age-minutes">00</span>
+            <span class="counter-label">Minutes</span>
+          </div>
+          <div class="counter-card accent-pulse">
+            <span class="counter-num" id="age-seconds">00</span>
+            <span class="counter-label">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Total Milestones Summary Bar -->
+        <div class="milestones-strip reveal-up">
+          <div class="milestone-item">
+            <strong id="total-months">276</strong>
+            <span>Total Months of Joy</span>
+          </div>
+          <div class="milestone-divider">✦</div>
+          <div class="milestone-item">
+            <strong id="total-days">8,401</strong>
+            <span>Sunrises Celebrated</span>
+          </div>
+          <div class="milestone-divider">✦</div>
+          <div class="milestone-item">
+            <strong id="total-hours">201,624</strong>
+            <span>Hours of Spreading Love</span>
+          </div>
+        </div>
+
+        <!-- Birthday Status / Next Milestone Banner -->
+        <div class="birthday-status-banner reveal-up" id="birthday-banner">
+          <span class="banner-sparkle">🎂</span>
+          <p id="birthday-status-text">Happy 23rd Birthday Today, December 12, 2026! May every second ahead be pure magic!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MOVING & FLOATING MEMORIES GALLERY (Blush Rose & Pearl Theme) -->
+    <section id="floating-memories" class="section theme-blush-pearl">
+      <div class="floating-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+
+      <div class="container">
+        <div class="section-header text-center reveal-up">
+          <span class="pill-tag rose-pill">Cherished Snapshots</span>
+          <h2 class="section-title">Floating Moments &amp; Golden Memories</h2>
+          <p class="section-desc">
+            Every smile, every festival, and every tender hug captured in motion. Click any photo to view it up close!
+          </p>
+        </div>
+
+        <!-- Continuous Moving Marquee Strip 1 -->
+        <div class="marquee-wrapper">
+          <div class="marquee-track track-left">
+            <div class="memory-card tilt-left" data-caption="Radiant smiles & festive grace ✨">
+              <img src="assets/media/20260101_185418.jpg" alt="Memory 1" />
+              <span>Festive Grace ✨</span>
+            </div>
+            <div class="memory-card tilt-right" data-caption="Together forever   Lalith & Meghana ❤️">
+              <img src="assets/media/20260101_185418_1.jpg" alt="Memory 2" />
+              <span>Together Forever ❤️</span>
+            </div>
+            <div class="memory-card tilt-left" data-caption="Sweetest moments with little Vedant 🧸">
+              <img src="assets/media/20260204_220235.jpg" alt="Memory 3" />
+              <span>Meghana &amp; Vedant 🧸</span>
+            </div>
+            <div class="memory-card tilt-right" data-caption="Blessed moments with Vedant 🪔">
+              <img src="assets/media/20261121_201555.jpg" alt="Memory 4" />
+              <span>Divine Blessings 🪔</span>
+            </div>
+            <div class="memory-card tilt-left" data-caption="Warm evening glow with baby Vedant 🌟">
+              <img src="assets/media/IMG-20260914-WA0020.jpg" alt="Memory 5" />
+              <span>Evening Glow 🌟</span>
+            </div>
+            <!-- Duplicate set for seamless infinite scroll -->
+            <div class="memory-card tilt-left" data-caption="Radiant smiles & festive grace ✨">
+              <img src="assets/media/20260101_185418.jpg" alt="Memory 1" />
+              <span>Festive Grace ✨</span>
+            </div>
+            <div class="memory-card tilt-right" data-caption="Together forever   Lalith & Meghana ❤️">
+              <img src="assets/media/20260101_185418_1.jpg" alt="Memory 2" />
+              <span>Together Forever ❤️</span>
+            </div>
+            <div class="memory-card tilt-left" data-caption="Sweetest moments with little Vedant 🧸">
+              <img src="assets/media/20260204_220235.jpg" alt="Memory 3" />
+              <span>Meghana &amp; Vedant 🧸</span>
+            </div>
+            <div class="memory-card tilt-right" data-caption="Blessed moments with Vedant 🪔">
+              <img src="assets/media/20261121_201555.jpg" alt="Memory 4" />
+              <span>Divine Blessings 🪔</span>
+            </div>
+            <div class="memory-card tilt-left" data-caption="Warm evening glow with baby Vedant 🌟">
+              <img src="assets/media/IMG-20260914-WA0020.jpg" alt="Memory 5" />
+              <span>Evening Glow 🌟</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continuous Moving Marquee Strip 2 (Opposite Direction) -->
+        <div class="marquee-wrapper second-row">
+          <div class="marquee-track track-right">
+            <div class="memory-card wide-card tilt-right" data-caption="Our whole world in one frame   Family Love 🏡">
+              <img src="assets/media/IMG-20261013-WA0046.jpg" alt="Family Together" />
+              <span>Family Love 🏡</span>
+            </div>
+            <div class="memory-card tilt-left" data-caption="Cuddles & giggles with Vedant 💕">
+              <img src="assets/media/IMG-20261110-WA0018.jpg" alt="Cuddles with Vedant" />
+              <span>Purest Bond 💕</span>
+            </div>
+            <div class="memory-card tilt-right" data-caption="Amma, Nanna, Meghana & Vedant 🌸">
+              <img src="assets/media/IMG-20261110-WA0042.jpg" alt="Parents and Meghana" />
+              <span>Parents' Pride 🌸</span>
+            </div>
+            <div class="memory-card tilt-left" data-caption="Mother & Daughter   Yashodha & Meghana 🌺">
+              <img src="assets/media/IMG-20261125-WA0044.jpg" alt="Yashodha and Meghana" />
+              <span>Amma's Love 🌺</span>
+            </div>
+            <!-- Duplicate set for seamless infinite scroll -->
+            <div class="memory-card wide-card tilt-right" data-caption="Our whole world in one frame   Family Love 🏡">
+              <img src="assets/media/IMG-20261013-WA0046.jpg" alt="Family Together" />
+              <span>Family Love 🏡</span>
+            </div>
+            <div class="memory-card tilt-left" data-caption="Cuddles & giggles with Vedant 💕">
+              <img src="assets/media/IMG-20261110-WA0018.jpg" alt="Cuddles with Vedant" />
+              <span>Purest Bond 💕</span>
+            </div>
+            <div class="memory-card tilt-right" data-caption="Amma, Nanna, Meghana & Vedant 🌸">
+              <img src="assets/media/IMG-20261110-WA0042.jpg" alt="Parents and Meghana" />
+              <span>Parents' Pride 🌸</span>
+            </div>
+            <div class="memory-card tilt-left" data-caption="Mother & Daughter   Yashodha & Meghana 🌺">
+              <img src="assets/media/IMG-20261125-WA0044.jpg" alt="Yashodha and Meghana" />
+              <span>Amma's Love 🌺</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CUTE MESSAGES FROM EVERY FAMILY MEMBER (Warm Sunset & Champagne Theme) -->
+    <section id="family-wishes" class="section theme-sunset-champagne">
+      <div class="bg-geometric-waves"></div>
+      <div class="container">
+        <div class="section-header text-center reveal-up">
+          <span class="pill-tag">Straight From Our Hearts</span>
+          <h2 class="section-title">Cute Birthday Wishes From Your Loved Ones</h2>
+          <p class="section-desc">
+            Five special notes from the people who adore you most in this universe.
+          </p>
+        </div>
+
+        <div class="wishes-grid">
+          <!-- 1. Brother Madhu -->
+          <article class="wish-card card-madhu reveal-up">
+            <div class="wish-header">
+              <div class="avatar-ring">
+                <img src="assets/media/20260828_082948.jpg" alt="From Brother Madhu" />
+              </div>
+              <div>
+                <span class="relation-badge">From Your Brother</span>
+                <h3>Madhu</h3>
+              </div>
+              <span class="wish-emoji">👫</span>
+            </div>
+            <p class="wish-body">
+              "Happy 23rd Birthday to my favorite human and best sister, Meghu! No matter how grown-up you become or how busy life gets, you will always be my little partner-in-crime. Watching you shine as a wonderful mother and such a strong, kind woman makes me the proudest brother ever. I always have your back today, tomorrow, and forever!"
+            </p>
+            <div class="wish-footer">With endless brotherly love, Madhu 💙</div>
+          </article>
+
+          <!-- 2. Mother Yashodha -->
+          <article class="wish-card card-amma reveal-up">
+            <div class="wish-header">
+              <div class="avatar-ring">
+                <img src="assets/media/20260101_185418_1.jpg" alt="From Mother Yashodha" />
+              </div>
+              <div>
+                <span class="relation-badge">From Your Amma</span>
+                <h3>Yashodha</h3>
+              </div>
+              <span class="wish-emoji">🌺</span>
+            </div>
+            <p class="wish-body">
+              "My dearest Bangaram Meghana, since December 12, 2003, you have filled our home with laughter, grace, and endless blessings. Seeing you care for your family and hold little Vedant with so much love warms my mother's heart every single day. May God bless you with glowing health, peace, and all the happiness in the world!"
+            </p>
+            <div class="wish-footer">Forever your biggest blessing, Amma 🌸</div>
+          </article>
+
+          <!-- 3. Father Veeresh -->
+          <article class="wish-card card-nanna reveal-up">
+            <div class="wish-header">
+              <div class="avatar-ring">
+                <img src="assets/media/20260101_185418.jpg" alt="From Father Veeresh" />
+              </div>
+              <div>
+                <span class="relation-badge">From Your Nanna</span>
+                <h3>Veeresh</h3>
+              </div>
+              <span class="wish-emoji">👑</span>
+            </div>
+            <p class="wish-body">
+              "Happy Birthday, my princess Meghana! From the very first day I held you in my arms, you have been my greatest pride and joy. Your kindness, wisdom, and gentle smile inspire everyone around you. Keep shining bright and chasing every dream your Nanna is always cheering for you with all his heart."
+            </p>
+            <div class="wish-footer">Always proud of you, Nanna ✨</div>
+          </article>
+
+          <!-- 4. Husband Lalith -->
+          <article class="wish-card card-lalith reveal-up">
+            <div class="wish-header">
+              <div class="avatar-ring">
+                <img src="assets/media/IMG-20261110-WA0018.jpg" alt="From Husband Lalith" />
+              </div>
+              <div>
+                <span class="relation-badge">From Your Husband</span>
+                <h3>Lalith</h3>
+              </div>
+              <span class="wish-emoji">❤️</span>
+            </div>
+            <p class="wish-body">
+              "Happy Birthday to my soulmate, my best friend, and the most incredible mother to our son! Every day with you feels like a celebration. Thank you for filling our home with warmth, patience, and unconditional love. Here's to growing old together and making a million more beautiful memories, Meghana. I love you endlessly!"
+            </p>
+            <div class="wish-footer">Yours always &amp; forever, Lalith 💖</div>
+          </article>
+
+          <!-- 5. Son Vedant -->
+          <article class="wish-card card-vedant featured-wish reveal-up">
+            <div class="wish-header">
+              <div class="avatar-ring">
+                <img src="assets/media/IMG-20261013-WA0046.jpg" alt="From Son Vedant"/>
+              </div>
+              <div>
+                <span class="relation-badge">From Your Little Prince</span>
+                <h3>Vedant</h3>
+              </div>
+              <span class="wish-emoji">🧸</span>
+            </div>
+            <p class="wish-body">
+              "Happy Birthday, Amma! You give the warmest hugs, tell the sweetest stories, and have the prettiest smile in the whole wide world. Thank you for playing with me, holding my little hands, and loving me so much every day. I love you to the moon and back, Mommy! Big kisses &amp; birthday cake for you!"
+            </p>
+            <div class="wish-footer">Tiny hugs &amp; big kisses, Your Vedant 🎈</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SPECIAL MEMORY VIDEO & FINALE (Starry Midnight Velvet Theme) -->
+    <section id="video-tribute" class="section theme-midnight-velvet">
+      <div class="container">
+        <!-- <div class="section-header text-center reveal-up">
+          <span class="pill-tag gold-pill">Cherished Video Memory</span>
+          <h2 class="section-title light-text">A Glimpse of Pure Happiness</h2>
+          <p class="section-desc light-muted">
+            Watch the magical sparkler glow in dreamy slow motion while your birthday song plays on! ✨
+          </p>
+        </div>
+
+        <div class="video-frame-wrapper reveal-scale">
+          <div class="slowmo-badge" id="slowmo-badge">✨ Dreamy Slow-Motion Spark ✨</div>
+          <video id="memory-video" muted autoplay loop controls playsinline preload="auto" poster="assets/media/IMG-20261013-WA0046.jpg">
+            <source src="assets/media/20251212_200457.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div> -->
+
+        <footer class="finale-footer reveal-up">
+          <div class="cake-icon">🎂</div>
+          <h3 class="finale-script">Here's to 23 &amp; Forever, Meghana!</h3>
+          <p>December 12, 2003   December 12, 2026 &amp; Beyond</p>
+          <button id="celebrate-again-btn" class="celebrate-btn">🎉🎉🎉</button>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Clicking Any Photo -->
+  <div id="lightbox-modal" class="lightbox-modal" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" src="" alt="Enlarged memory" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <!-- Separate JavaScript File -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+HOW TO ADD YOUR BACKGROUND MUSIC:
+1. Place your favorite MP3 song inside this `music/` folder.
+2. Rename your MP3 file to: birthday-song.mp3
+   (Full path: music/birthday-song.mp3)
+3. Open `index.html` in any web browser and tap "Open Your Birthday Surprise!" — your song will begin playing automatically!
+
+Note: Even before you add an MP3 file, the website includes a built-in gentle musical chime melody synthesizer as a backup so the surprise works right away!

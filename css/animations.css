@@ -1,0 +1,223 @@
+/* ==========================================================================
+   MEGHANA'S 23RD BIRTHDAY SURPRISE — ANIMATIONS & MOTION STYLESHEET
+   ========================================================================== */
+
+/* Floating Photo Frames in Hero */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes floatSlowReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(14px) rotate(-2deg);
+  }
+}
+
+.float-top-left {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.float-bottom-right {
+  animation: floatSlowReverse 6.2s ease-in-out infinite;
+}
+
+/* Continuous Horizontal Marquee Movement */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.track-left {
+  animation: scrollLeft 34s linear infinite;
+}
+
+.track-right {
+  animation: scrollRight 38s linear infinite;
+}
+
+/* Ambient Glowing Orbs */
+.floating-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.45;
+  animation: orbDrift 12s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 300px;
+  height: 300px;
+  background: #f4a2b8;
+  top: 8%;
+  left: 5%;
+}
+
+.orb-2 {
+  width: 340px;
+  height: 340px;
+  background: #f7cf8b;
+  bottom: 10%;
+  right: 8%;
+  animation-delay: -4s;
+}
+
+.orb-3 {
+  width: 240px;
+  height: 240px;
+  background: #e295b8;
+  top: 45%;
+  left: 45%;
+  animation-delay: -8s;
+}
+
+@keyframes orbDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(35px, -30px) scale(1.12);
+  }
+}
+
+/* Falling / Floating Petals & Sparkles */
+.floating-petals-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  font-size: 1.2rem;
+  opacity: 0.7;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(105vh) rotate(360deg) translateX(40px);
+    opacity: 0;
+  }
+}
+
+/* Button Shimmer Effect */
+.btn-shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  animation: shimmerSlide 3s infinite;
+}
+
+@keyframes shimmerSlide {
+  0% {
+    left: -100%;
+  }
+  45%, 100% {
+    left: 140%;
+  }
+}
+
+/* Music Equalizer Bars */
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.music-bars span {
+  width: 3px;
+  height: 5px;
+  background: #f6d38b;
+  border-radius: 2px;
+  transition: height 0.2s ease;
+}
+
+.music-bars.playing span:nth-child(1) {
+  animation: eqBounce 0.7s ease-in-out infinite alternate;
+}
+.music-bars.playing span:nth-child(2) {
+  animation: eqBounce 0.5s ease-in-out infinite alternate 0.2s;
+}
+.music-bars.playing span:nth-child(3) {
+  animation: eqBounce 0.8s ease-in-out infinite alternate 0.1s;
+}
+.music-bars.playing span:nth-child(4) {
+  animation: eqBounce 0.6s ease-in-out infinite alternate 0.3s;
+}
+
+@keyframes eqBounce {
+  0% {
+    height: 4px;
+  }
+  100% {
+    height: 14px;
+  }
+}
+
+/* Scroll Reveal Animations */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.visible,
+.reveal-scale.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
